@@ -7,6 +7,9 @@ The entry point describing the entire schema needed to create a java type.
 ### Attributes
 
 
+***
+
+
 **1. type [`Type`]**
 
 **Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
@@ -18,6 +21,10 @@ An enum value that indicates what java type is to be constructed. Possible value
     { 
         "type": "CLASS"
     }
+
+
+***
+
 
 **2. modifiers [`Modifier[]`]**
 
@@ -32,6 +39,10 @@ An array of enums describing the modifiers to be added to the under construction
            "PUBLIC"
         ]
     }
+
+
+***
+
 
 **3. genericVariables [`List<GenericVariableModel>`]**
 
@@ -50,10 +61,17 @@ A list of GenericVariableModels which declares all the generic variables and the
         ]
     }
 
+**Generated Code**
+
+    class Test<T extends GenericExtension> {
+        
+    }
+
 **JSON Example: (Complex)**
 
     { 
         "genericVariables": [
+           "T",
            {
                "name": "S",
                "bounds": [
@@ -68,6 +86,16 @@ A list of GenericVariableModels which declares all the generic variables and the
            }
         ]
     }
+
+**Generated Code**
+
+    class Test<T, S extends Bound & GenericExtension<T>> {
+        
+    }
+
+
+***
+
 
 **4. extendsType [`VariableModel`]**
 
@@ -91,6 +119,10 @@ A VariableModel describing the java class that is extended by the under construc
            ]
         }
     }
+
+
+***
+
 
 **5. interfaces [`Set<VariableModel>`]**
 
@@ -118,6 +150,10 @@ A Set of VariableModels describing the interfaces that are implemented by the un
         ]
     }
 
+
+***
+
+
 **6. annotations [`List<AnnotationModel>`]**
 
 **Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
@@ -144,6 +180,10 @@ A List of AnnotationModels describing the annotations that are to put on the und
            "com.lyrics.Annotation1"
         ]
     }
+
+
+***
+
 
 **7. fields [`Map<String, FieldModel>`]**
 
