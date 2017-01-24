@@ -45,9 +45,7 @@ A list of GenericVariableModels which declares all the generic variables and the
         "genericVariables": [
            {
                "name": "T",
-               "bounds": [
-                   "com.lyrics.GenericExtension"
-               ]
+               "bounds": "com.lyrics.GenericExtension"
            }
         ]
     }
