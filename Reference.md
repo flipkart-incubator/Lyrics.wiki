@@ -91,3 +91,29 @@ A VariableModel describing the java class that is extended by the under construc
            ]
         }
     }
+
+**5. interfaces [`Set<VariableModel>`]**
+
+**Applicable for:** CLASS, INTERFACE
+
+A Set of VariableModels describing the interfaces that are implemented by the under construction class or interface.
+
+**JSON Example: (Simple)**
+
+    { 
+        "interfaces": "com.lyrics.Interface"
+    }
+
+**JSON Example: (Complex)**
+
+    { 
+        "interfaces": [
+           {
+               "type": "com.lyrics.Interface",
+               "types": [
+                   "T"
+               ]
+           },
+           "com.lyrics.Interface2"
+        ]
+    }
