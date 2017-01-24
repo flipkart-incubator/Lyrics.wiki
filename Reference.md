@@ -144,3 +144,50 @@ A List of AnnotationModels describing the annotations that are to put on the und
            "com.lyrics.Annotation1"
         ]
     }
+
+**7. fields [`Map<String, FieldModel>`]**
+
+**Applicable for:** CLASS, ENUM
+
+A Map of field name to FieldModel describing the fields that are to declared in the under construction class or enum.
+
+**JSON Example: (Simple)**
+
+    { 
+        "fields": {
+            "one": { 
+                "fieldType": "LONG"
+            },
+            "two": {
+                "fieldType": "OBJECT",
+                "type": "com.lyrics.Class1"
+            }
+        }
+    }
+
+**JSON Example: (Complex)**
+
+    { 
+        "fields": {
+            "one": { 
+                "fieldType": "LONG",
+                "primitive": true,
+                "array": true
+            },
+            "two": {
+                "fieldType": "OBJECT",
+                "type": {
+                    "type": "com.lyrics.Class1",
+                    "types": [
+                        "T",
+                        {
+                            "type": "java.util.List",
+                            "types": [
+                                "S"
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    }
