@@ -32,3 +32,37 @@ An array of enums describing the modifiers to be added to the under construction
            "PUBLIC"
         ]
     }
+
+**3. genericVariables [List<GenericVariableModel>]**
+
+**Applicable for:** CLASS, INTERFACE
+
+A list of GenericVariableModels which declares all the generic variables and the classes extended by them that are to be used with the under construction type.
+
+**JSON Example:**
+
+    { 
+        "genericVariables": [
+           {
+               "name": "T",
+               "extendsType": "com.lyrics.GenericExtension"
+           }
+        ]
+    }
+
+**4. extendsType [VariableModel]**
+
+**Applicable for:** CLASS
+
+A VariableModel describing the java class that is extended by the under construction class.
+
+**JSON Example:**
+
+    { 
+        "extendsType": {
+           "type": "com.lyrics.SuperClass",
+           "types": [
+              "T"
+           ]
+        }
+    }
