@@ -7,7 +7,7 @@ The entry point describing the entire schema needed to create a java type.
 ### Attributes
 
 
-**1. type [Type]**
+**1. type [`Type`]**
 
 **Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
 
@@ -19,7 +19,7 @@ An enum value that indicates what java type is to be constructed. Possible value
         "type": "CLASS"
     }
 
-**2. modifiers [Modifier[]]**
+**2. modifiers [`Modifier[]`]**
 
 **Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
 
@@ -33,24 +33,45 @@ An array of enums describing the modifiers to be added to the under construction
         ]
     }
 
-**3. genericVariables [List<GenericVariableModel>]**
+**3. genericVariables [`List<GenericVariableModel>`]**
 
 **Applicable for:** CLASS, INTERFACE
 
-A list of GenericVariableModels which declares all the generic variables and the classes extended by them that are to be used with the under construction type.
+A list of GenericVariableModels which declares all the generic variables and their bounds that are to be used with the under construction type.
 
-**JSON Example:**
+**JSON Example: (Simple)**
 
     { 
         "genericVariables": [
            {
                "name": "T",
-               "extendsType": "com.lyrics.GenericExtension"
+               "bounds": [
+                   "com.lyrics.GenericExtension"
+               ]
            }
         ]
     }
 
-**4. extendsType [VariableModel]**
+**JSON Example: (Complex)**
+
+    { 
+        "genericVariables": [
+           {
+               "name": "S",
+               "bounds": [
+                   "com.lyrics.Bound",
+                   {
+                       "type": "com.lyrics.GenericExtension",
+                       "types": [
+                           "T"
+                       ]
+                   }
+               ]
+           }
+        ]
+    }
+
+**4. extendsType [`VariableModel`]**
 
 **Applicable for:** CLASS
 
