@@ -75,7 +75,13 @@ A list of GenericVariableModels which declares all the generic variables and the
 
 A VariableModel describing the java class that is extended by the under construction class.
 
-**JSON Example:**
+**JSON Example: (Simple)**
+
+    { 
+        "extendsType": "com.lyrics.SuperClass"
+    }
+
+**JSON Example: (Complex)**
 
     { 
         "extendsType": {
