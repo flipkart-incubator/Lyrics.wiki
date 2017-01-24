@@ -117,3 +117,30 @@ A Set of VariableModels describing the interfaces that are implemented by the un
            "com.lyrics.Interface2"
         ]
     }
+
+**6. annotations [`List<AnnotationModel>`]**
+
+**Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
+
+A List of AnnotationModels describing the annotations that are to put on the under construction type.
+
+**JSON Example: (Simple)**
+
+    { 
+        "annotations": "com.lyrics.Annotation"
+    }
+
+**JSON Example: (Complex)**
+
+    { 
+        "annotations": [
+           {
+               "className": "com.lyrics.Annotation",
+               "members": {
+                   "value": "Test",
+                   "name": "Test2"
+               }
+           },
+           "com.lyrics.Annotation1"
+        ]
+    }
