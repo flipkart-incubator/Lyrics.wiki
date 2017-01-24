@@ -109,15 +109,27 @@ A VariableModel describing the java class that is extended by the under construc
         "extendsType": "com.lyrics.SuperClass"
     }
 
+**Generated Code**
+
+    class Test extends SuperClass {
+        
+    }
+
 **JSON Example: (Complex)**
 
     { 
         "extendsType": {
            "type": "com.lyrics.SuperClass",
            "types": [
-              "T"
+              "java.lang.String"
            ]
         }
+    }
+
+**Generated Code**
+
+    class Test extends SuperClass<String> {
+        
     }
 
 
@@ -136,6 +148,12 @@ A Set of VariableModels describing the interfaces that are implemented by the un
         "interfaces": "com.lyrics.Interface"
     }
 
+**Generated Code**
+
+    class Test implements Interface {
+        
+    }
+
 **JSON Example: (Complex)**
 
     { 
@@ -148,6 +166,12 @@ A Set of VariableModels describing the interfaces that are implemented by the un
            },
            "com.lyrics.Interface2"
         ]
+    }
+
+**Generated Code**
+
+    class Test implements Interface<T>, Interface2 {
+        
     }
 
 
@@ -166,6 +190,13 @@ A List of AnnotationModels describing the annotations that are to put on the und
         "annotations": "com.lyrics.Annotation"
     }
 
+**Generated Code**
+
+    @Annotation
+    class Test {
+        
+    }
+
 **JSON Example: (Complex)**
 
     { 
@@ -179,6 +210,14 @@ A List of AnnotationModels describing the annotations that are to put on the und
            },
            "com.lyrics.Annotation1"
         ]
+    }
+
+**Generated Code**
+
+    @Annotation(value = "Test", name = "Test2")
+    @Annoatation1
+    class Test {
+        
     }
 
 
@@ -203,6 +242,13 @@ A Map of field name to FieldModel describing the fields that are to declared in 
                 "type": "com.lyrics.Class1"
             }
         }
+    }
+
+**Generated Code**
+
+    class Test {
+        Long one;
+        Class1 two;
     }
 
 **JSON Example: (Complex)**
@@ -230,4 +276,11 @@ A Map of field name to FieldModel describing the fields that are to declared in 
                 }
             }
         }
+    }
+
+**Generated Code**
+
+    class Test {
+        long[] one;
+        Class1<T, List<S>> two;
     }
