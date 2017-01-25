@@ -289,7 +289,7 @@ A Map of field name to FieldModel describing the fields that are to be declared 
 ***
 
 
-**7. methods [`Map<String, MethodModel>`]**
+**8. methods [`Map<String, MethodModel>`]**
 
 **Applicable for:** ANNOTATION, INTERFACE
 
@@ -372,7 +372,7 @@ A Map of method name to MethodModel describing the methods that are to be declar
 ***
 
 
-**8. inclusion [`InclusionType`]**
+**9. inclusion [`InclusionType`]**
 
 **Applicable for:** CLASS
 
@@ -388,7 +388,7 @@ An enum value that indicates the serialization configuration for what should be 
 ***
 
 
-**9. values [`Map<String, Object[]>`]**
+**10. values [`Map<String, Object[]>`]**
 
 **Applicable for:** ENUM
 
@@ -417,6 +417,44 @@ A Map of enum value to an array of objects to be passed as constructor variables
             "one": [ 1, "abc" ],
             "two": [ 2, "xyz" ]
         }
+    }
+
+**Generated Code**
+
+    enum Test {
+        one(1, "abc"),
+        two(2, "xyz");
+    }
+
+
+***
+
+
+**11. fieldOrder [`List<String>`]**
+
+**Applicable for:** ENUM
+
+A list of Strings that define the order in which the declared fields are supposed to occur in the constructor of the under construction enum.
+
+**JSON Example:**
+
+    { 
+        "values": {
+            "one": [ 1, "abc" ],
+            "two": [ 2, "xyz" ]
+        },
+        "fields": {
+            "num": {
+                "fieldType": "INTEGER"
+            },
+            "text": {
+                "fieldType": "STRING"
+            }
+        },
+        "fieldOrder": [
+            "num",
+            "text"
+        ]
     }
 
 **Generated Code**
