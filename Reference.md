@@ -228,7 +228,7 @@ A List of AnnotationModels describing the annotations that are to put on the und
 
 **Applicable for:** CLASS, ENUM
 
-A Map of field name to FieldModel describing the fields that are to declared in the under construction class or enum.
+A Map of field name to FieldModel describing the fields that are to be declared in the under construction class or enum.
 
 **JSON Example: (Simple)**
 
@@ -283,4 +283,90 @@ A Map of field name to FieldModel describing the fields that are to declared in 
     class Test {
         long[] one;
         Class1<T, List<S>> two;
+    }
+
+
+***
+
+
+**7. methods [`Map<String, MethodModel>`]**
+
+**Applicable for:** ANNOTATION, INTERFACE
+
+A Map of method name to MethodModel describing the methods that are to be declared in the under construction annotation or interface.
+
+**JSON Example: (Simple)**
+
+    { 
+        "methods": {
+            "one": { 
+                "returnType": {
+                    "fieldType": "STRING"
+                },
+                "defaultValue": "def"
+            },
+            "two": {
+                "returnType": {
+                    "fieldType": "OBJECT",
+                    "type": "com.lyrics.Class1"
+                }
+            }
+        }
+    }
+
+**Generated Code**
+
+    @interface Test {
+        String one() default "def";
+        Class1 two();
+    }
+
+**JSON Example: (Complex)**
+
+    { 
+        "methods": {
+            "one": { 
+                "returnType": {
+                    "fieldType": "STRING"
+                },
+                "parameters": [
+                    {
+                        "name": "abc",
+                        "fieldType": "SHORT",
+                        "primitive": true
+                    }
+                ]
+            },
+            "two": {
+                "returnType": {
+                    "fieldType": "OBJECT",
+                    "type": "com.lyrics.Class1"
+                },
+                "parameters": [
+                    {
+                        "name": "abc",
+                        "fieldType": "SHORT",
+                        "primitive": true
+                    },
+                    {
+                        "name": "xyz",
+                        "fieldType": "OBJECT",
+                        "type": {
+                            "type": "java.util.Map",
+                            "types": [
+                                "java.lang.String",
+                                "S"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+
+**Generated Code**
+
+    class Test {
+        String one(short abc);
+        Class1 two(short abc, Map<String, S> xyz);
     }
