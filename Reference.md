@@ -478,3 +478,54 @@ A SubTypeModel value that indicates the subtypes of the under construction class
 
 
 ***
+
+
+**13. retention [`RetentionPolicy`]**
+
+**Applicable for:** ANNOTATION
+
+An enum value that indicates till when is the usage of the under construction annotation to kept by the compiler.
+
+**JSON Example:**
+
+    { 
+        "retention": "RUNTIME"
+    }
+
+
+***
+
+
+**14. elementTypes [`ElementType[]`]**
+
+**Applicable for:** ANNOTATION
+
+An array of ElementType values that indicate the type of constructs that the under construction annotation is allowed to be placed on.
+
+**JSON Example:**
+
+    { 
+        "elementTypes": [
+            "METHOD",
+            "FIELD"
+        ]
+    }
+
+
+***
+
+
+**14. testSuperEquality [`boolean`]**
+
+**Applicable for:** CLASS, ENUM
+
+A boolean value that indicates whether equals and hashcode methods of the super class should be invoked while constructing the equals and hashcode methods of the under construction class. By default, it is not invoked.
+
+**JSON Example:**
+
+    { 
+        "testSuperEquality": true
+    }
+
+
+***
