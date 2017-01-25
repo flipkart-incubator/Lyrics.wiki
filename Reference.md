@@ -383,3 +383,45 @@ An enum value that indicates the serialization configuration for what should be 
     { 
         "inclusion": "NON_NULL"
     }
+
+
+***
+
+
+**9. values [`Map<String, Object[]>`]**
+
+**Applicable for:** ENUM
+
+A Map of enum value to an array of objects to be passed as constructor variables to the under construction enum.
+
+**JSON Example: (Simple)**
+
+    { 
+        "values": {
+            "one": [],
+            "two": []
+        }
+    }
+
+**Generated Code**
+
+    enum Test {
+        one,
+        two;
+    }
+
+**JSON Example: (Complex)**
+
+    { 
+        "values": {
+            "one": [ 1, "abc" ],
+            "two": [ 2, "xyz" ]
+        }
+    }
+
+**Generated Code**
+
+    enum Test {
+        one(1, "abc"),
+        two(2, "xyz");
+    }
