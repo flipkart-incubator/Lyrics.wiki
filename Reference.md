@@ -372,23 +372,7 @@ A Map of method name to MethodModel describing the methods that are to be declar
 ***
 
 
-**9. inclusion [`InclusionType`]**
-
-**Applicable for:** CLASS
-
-An enum value that indicates the serialization configuration for what should be included when an object of the under-construction class is serialized. Possible values are: ALWAYS, NON_NULL, NON_DEFAULT, NON_EMPTY, DEFAULT_INCLUSION. Invokes the `globalInclusionRule` from `RuleSet` which reacts based on the AnnotationStyle/s configured in the `Tune`.
-
-**JSON Example:**
-
-    { 
-        "inclusion": "NON_NULL"
-    }
-
-
-***
-
-
-**10. values [`Map<String, Object[]>`]**
+**9. values [`Map<String, Object[]>`]**
 
 **Applicable for:** ENUM
 
@@ -430,7 +414,7 @@ A Map of enum value to an array of objects to be passed as constructor variables
 ***
 
 
-**11. fieldOrder [`List<String>`]**
+**10. fieldOrder [`List<String>`]**
 
 **Applicable for:** ENUM
 
@@ -471,3 +455,22 @@ A list of Strings that define the order in which the declared fields are suppose
             this.text = text;
         }
     }
+
+
+***
+
+
+**11. inclusion [`InclusionType`]**
+
+**Applicable for:** CLASS
+
+An enum value that indicates the serialization configuration for what should be included when an object of the under-construction class is serialized. Possible values are: ALWAYS, NON_NULL, NON_DEFAULT, NON_EMPTY, DEFAULT_INCLUSION. Invokes the `globalInclusionRule` from `RuleSet` which reacts based on the AnnotationStyle/s configured in the `Tune`.
+
+**JSON Example:**
+
+    { 
+        "inclusion": "NON_NULL"
+    }
+
+
+***
