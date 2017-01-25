@@ -463,11 +463,11 @@ A list of Strings that define the order in which the declared fields are suppose
         one(1, "abc"),
         two(2, "xyz");
 
-       Integer num;
-       String text;
+        Integer num;
+        String text;
 
-       Test(Integer num, String text) {
-           this.num = num;
-           this.text = text;
-       }
+        Test(Integer num, String text) {
+            this.num = num;
+            this.text = text;
+        }
     }
