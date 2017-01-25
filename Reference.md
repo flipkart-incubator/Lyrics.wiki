@@ -338,10 +338,7 @@ A Map of method name to MethodModel describing the methods that are to be declar
                 ]
             },
             "two": {
-                "returnType": {
-                    "fieldType": "OBJECT",
-                    "type": "com.lyrics.Class1"
-                },
+                "returnType": null,
                 "parameters": [
                     {
                         "name": "abc",
@@ -366,7 +363,7 @@ A Map of method name to MethodModel describing the methods that are to be declar
 
 **Generated Code**
 
-    class Test {
+    interface Test {
         String one(short abc);
-        Class1 two(short abc, Map<String, S> xyz);
+        void two(short abc, Map<String, S> xyz);
     }
