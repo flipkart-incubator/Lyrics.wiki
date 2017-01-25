@@ -515,7 +515,7 @@ An array of ElementType values that indicate the type of constructs that the und
 ***
 
 
-**14. testSuperEquality [`boolean`]**
+**15. testSuperEquality [`boolean`]**
 
 **Applicable for:** CLASS, ENUM
 
