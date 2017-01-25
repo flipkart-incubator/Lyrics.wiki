@@ -466,11 +466,15 @@ A list of Strings that define the order in which the declared fields are suppose
 
 An enum value that indicates the serialization configuration for what should be included when an object of the under-construction class is serialized. Possible values are: ALWAYS, NON_NULL, NON_DEFAULT, NON_EMPTY, DEFAULT_INCLUSION. Invokes the `globalInclusionRule` from `RuleSet` which reacts based on the AnnotationStyle/s configured in the `Tune`.
 
-**JSON Example:**
 
-    { 
-        "inclusion": "NON_NULL"
-    }
+***
+
+
+**12. subTypes [`SubTypeModel`]**
+
+**Applicable for:** CLASS
+
+A SubTypeModel value that indicates the subtypes of the under construction class to be considered while deserializing an object this class or any subtype. Invokes the `subtypeRule` from `RuleSet` which reacts based on the AnnotationStyle/s configured in the `Tune`.
 
 
 ***
