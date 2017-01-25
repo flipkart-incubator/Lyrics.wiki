@@ -367,3 +367,19 @@ A Map of method name to MethodModel describing the methods that are to be declar
         String one(short abc);
         void two(short abc, Map<String, S> xyz);
     }
+
+
+***
+
+
+**8. inclusion [`InclusionType`]**
+
+**Applicable for:** CLASS
+
+An enum value that indicates the serialization configuration for what should be included when an object of the under-construction class is serialized. Possible values are: ALWAYS, NON_NULL, NON_DEFAULT, NON_EMPTY, DEFAULT_INCLUSION. Invokes the `globalInclusionRule` from `RuleSet` which reacts based on the AnnotationStyle/s configured in the `Tune`.
+
+**JSON Example:**
+
+    { 
+        "inclusion": "NON_NULL"
+    }
