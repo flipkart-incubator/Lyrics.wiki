@@ -1,4 +1,4 @@
-# Components for creating POJOs using Lyrics
+# Components for creating Java types using Lyrics
 
 ## TypeModel
 
