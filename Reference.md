@@ -12,7 +12,7 @@ The entry point describing the entire schema needed to create a java type.
 
 **1. type [`Type`]**
 
-**Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
+**Applicable for:** CLASS, ENUM, ENUM_WITH_FIELDS, ANNOTATION, INTERFACE
 
 An enum value that indicates what java type is to be constructed. Possible values are CLASS, ENUM, ANNOTATION and INTERFACE.
 
@@ -28,7 +28,7 @@ An enum value that indicates what java type is to be constructed. Possible value
 
 **2. modifiers [`Modifier[]`]**
 
-**Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
+**Applicable for:** CLASS, ENUM, ENUM_WITH_FIELDS, ANNOTATION, INTERFACE
 
 An array of enums describing the modifiers to be added to the under construction type. Leave empty if no modifiers are to be used.
 
@@ -180,7 +180,7 @@ A Set of VariableModels describing the interfaces that are implemented by the un
 
 **6. annotations [`List<AnnotationModel>`]**
 
-**Applicable for:** CLASS, ENUM, ANNOTATION, INTERFACE
+**Applicable for:** CLASS, ENUM, ENUM_WITH_FIELDS, ANNOTATION, INTERFACE
 
 A List of AnnotationModels describing the annotations that are to put on the under construction type.
 
@@ -226,7 +226,7 @@ A List of AnnotationModels describing the annotations that are to put on the und
 
 **7. fields [`Map<String, FieldModel>`]**
 
-**Applicable for:** CLASS, ENUM
+**Applicable for:** CLASS, ENUM_WITH_FIELDS
 
 A Map of field name to FieldModel describing the fields that are to be declared in the under construction class or enum.
 
@@ -372,19 +372,19 @@ A Map of method name to MethodModel describing the methods that are to be declar
 ***
 
 
-**9. values [`Map<String, Object[]>`]**
+**9. values [`List<String>`]**
 
 **Applicable for:** ENUM
 
-A Map of enum value to an array of objects to be passed as constructor variables to the under construction enum.
+A list of enum values to be used in the under construction enum.
 
-**JSON Example: (Simple)**
+**JSON Example:**
 
     { 
-        "values": {
-            "one": [],
-            "two": []
-        }
+        "values": [
+            "one",
+            "two"
+        ]
     }
 
 **Generated Code**
@@ -394,7 +394,17 @@ A Map of enum value to an array of objects to be passed as constructor variables
         two;
     }
 
-**JSON Example: (Complex)**
+
+***
+
+
+**10. valuesWithFields [`Map<String, Object[]>`]**
+
+**Applicable for:** ENUM_WITH_FIELDS
+
+A Map of enum value to an array of objects to be passed as constructor variables to the under construction enum.
+
+**JSON Example:**
 
     { 
         "values": {
@@ -414,9 +424,9 @@ A Map of enum value to an array of objects to be passed as constructor variables
 ***
 
 
-**10. fieldOrder [`List<String>`]**
+**11. fieldOrder [`List<String>`]**
 
-**Applicable for:** ENUM
+**Applicable for:** ENUM_WITH_FIELDS
 
 A list of Strings that define the order in which the declared fields are supposed to occur in the constructor of the under construction enum.
 
@@ -460,7 +470,7 @@ A list of Strings that define the order in which the declared fields are suppose
 ***
 
 
-**11. inclusion [`InclusionType`]**
+**12. inclusion [`InclusionType`]**
 
 **Applicable for:** CLASS
 
@@ -470,7 +480,7 @@ An enum value that indicates the serialization configuration for what should be 
 ***
 
 
-**12. subTypes [`SubTypeModel`]**
+**13. subTypes [`SubTypeModel`]**
 
 **Applicable for:** CLASS
 
@@ -480,7 +490,7 @@ A SubTypeModel value that indicates the subtypes of the under construction class
 ***
 
 
-**13. retention [`RetentionPolicy`]**
+**14. retention [`RetentionPolicy`]**
 
 **Applicable for:** ANNOTATION
 
@@ -496,7 +506,7 @@ An enum value that indicates till when is the usage of the under construction an
 ***
 
 
-**14. elementTypes [`ElementType[]`]**
+**15. elementTypes [`ElementType[]`]**
 
 **Applicable for:** ANNOTATION
 
@@ -515,9 +525,9 @@ An array of ElementType values that indicate the type of constructs that the und
 ***
 
 
-**15. testSuperEquality [`boolean`]**
+**16. testSuperEquality [`boolean`]**
 
-**Applicable for:** CLASS, ENUM
+**Applicable for:** CLASS, ENUM_WITH_FIELDS
 
 A boolean value that indicates whether equals and hashcode methods of the super class should be invoked while constructing the equals and hashcode methods of the under construction class. By default, it is not invoked.
 
