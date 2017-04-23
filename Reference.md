@@ -426,7 +426,7 @@ A Map of enum value to an array of objects to be passed as constructor variables
 
 **11. fieldOrder [`List<String>`]**
 
-**Applicable for:** ENUM_WITH_FIELDS
+**Applicable for:** ENUM_WITH_FIELDS, CLASS
 
 A list of Strings that define the order in which the declared fields are supposed to occur in the constructor of the under construction enum.
 
@@ -466,6 +466,8 @@ A list of Strings that define the order in which the declared fields are suppose
         }
     }
 
+
+When used while generating a CLASS, the list indicates the order in which the properties of the class are supposed to be serialized in when serialized with a library such as Jackson, Gson etc.
 
 ***
 
